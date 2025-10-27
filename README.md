@@ -11,9 +11,21 @@
 
 ## Canlı Link
 
-https://aesthetic-longma-2b8a45.netlify.app
+https://elciltugcenaz.github.io/phdtezcalismasi/
 
-## Dağıtım
+## Özellikler
 
-Netlify Drop veya GitHub Pages ile deploy edilebilir.
+- ✨ Responsive tasarım (Mobil/Tablet/Desktop uyumlu)
+- 🎨 Modern ve profesyonel arayüz
+- 📱 Touch-friendly tasarım
+- 🚀 Yüksek performans
+- 🔒 Güvenli ve anonim yönlendirme
+
+## Teknik Detaylar
+
+- **Framework**: Vanilla JavaScript
+- **CSS**: Modern CSS3 (Flexbox, Animations, Media Queries)
+- **Depolama**: SessionStorage
+- **Deploy**: GitHub Pages
+
 
