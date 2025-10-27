@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Araştırma Anketi</title>
     <style>
         * {
@@ -12,87 +12,165 @@
         }
         
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 15px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: pulse 10s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
         }
         
         .container {
             background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            padding: 40px;
-            max-width: 600px;
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.2);
+            padding: 35px;
+            max-width: 560px;
             width: 100%;
             text-align: center;
-            animation: slideUp 0.5s ease-out;
+            animation: slideUp 0.6s ease-out;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
         }
         
         @keyframes slideUp {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(40px) scale(0.95);
             }
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateY(0) scale(1);
             }
         }
         
-        h1 {
-            color: #333;
+        .emoji {
+            font-size: 48px;
             margin-bottom: 15px;
+            animation: wave 2s ease-in-out infinite;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            75% { transform: rotate(-15deg); }
+        }
+        
+        h1 {
+            color: #1a1a1a;
+            margin-bottom: 12px;
             font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
         
         .subtitle {
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 16px;
-            line-height: 1.6;
+            color: #4a4a4a;
+            margin-bottom: 28px;
+            font-size: 15px;
+            line-height: 1.7;
+            font-weight: 400;
         }
         
         .info-box {
-            background: #f8f9fa;
-            border-left: 4px solid #667eea;
-            padding: 15px;
-            margin-bottom: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border: 2px solid #e9ecef;
+            padding: 20px;
+            margin-bottom: 28px;
             text-align: left;
-            border-radius: 5px;
+            border-radius: 16px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
         }
         
         .info-box p {
-            margin: 5px 0;
-            color: #555;
+            margin: 8px 0;
+            color: #495057;
             font-size: 14px;
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-box strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .emoji-inline {
+            font-size: 18px;
+            display: inline-block;
         }
         
         .start-button {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
-            padding: 15px 40px;
-            font-size: 18px;
-            font-weight: bold;
+            padding: 16px 42px;
+            font-size: 17px;
+            font-weight: 600;
             border-radius: 50px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
             width: 100%;
-            max-width: 300px;
+            max-width: 320px;
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .start-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .start-button:hover::before {
+            left: 100%;
         }
         
         .start-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
         }
         
         .start-button:active {
-            transform: translateY(0);
+            transform: translateY(-1px);
+        }
+        
+        .start-button:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
         }
         
         .loading {
@@ -104,27 +182,181 @@
             border: 4px solid #f3f3f3;
             border-top: 4px solid #667eea;
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
             animation: spin 1s linear infinite;
-            margin: 0 auto;
+            margin: 0 auto 12px;
         }
         
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+        
+        .loading p {
+            margin-top: 8px;
+            color: #6c757d;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 28px;
+                border-radius: 20px;
+            }
+            
+            .emoji {
+                font-size: 42px;
+                margin-bottom: 12px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size: 14px;
+                margin-bottom: 24px;
+            }
+            
+            .info-box {
+                padding: 16px;
+                margin-bottom: 24px;
+                border-radius: 14px;
+            }
+            
+            .info-box p {
+                font-size: 13px;
+                margin: 6px 0;
+            }
+            
+            .start-button {
+                padding: 14px 36px;
+                font-size: 16px;
+                max-width: 100%;
+                border-radius: 45px;
+            }
+            
+            .spinner {
+                width: 40px;
+                height: 40px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 24px;
+                border-radius: 18px;
+            }
+            
+            .emoji {
+                font-size: 36px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .subtitle {
+                font-size: 13px;
+            }
+            
+            .info-box {
+                padding: 14px;
+            }
+            
+            .info-box p {
+                font-size: 12px;
+            }
+            
+            .start-button {
+                padding: 13px 32px;
+                font-size: 15px;
+            }
+        }
+        
+        /* Landscape phone optimization */
+        @media (max-height: 500px) and (orientation: landscape) {
+            body {
+                align-items: flex-start;
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+                margin-top: 10px;
+            }
+            
+            .emoji {
+                font-size: 32px;
+                margin-bottom: 8px;
+            }
+            
+            h1 {
+                font-size: 20px;
+                margin-bottom: 8px;
+            }
+            
+            .subtitle {
+                font-size: 12px;
+                margin-bottom: 16px;
+            }
+            
+            .info-box {
+                padding: 12px;
+                margin-bottom: 16px;
+            }
+            
+            .info-box p {
+                font-size: 11px;
+                margin: 4px 0;
+            }
+            
+            .start-button {
+                padding: 12px 28px;
+                font-size: 14px;
+            }
+        }
+        
+        /* Dark mode support (optional) */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+            }
+        }
+        
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>👋 Araştırma Anketi</h1>
-        <p class="subtitle">Doktora tez çalışmam kapsamında gerçekleştirdiğim bu ankete katılımınız bizim için çok değerli.</p>
+        <div class="emoji">👋</div>
+        <h1>Araştırma Anketi</h1>
+        <p class="subtitle">Merhabalar, sizi Dokuz Eylül Üniversitesi Psikoloji bölümü Doktora öğrencisi Tuğçenaz Elcil tarafından, Prof. Dr. Serap Akfırat danışmanlığında yürütülen doktora tezi araştırmasına davet ediyoruz. 
+
+            Bu ankete psikoloji bölümü öğrencilerinin katılması beklenmektedir. Anketi tamamlamak yaklaşık 5 dakika sürmektedir. Bu çalışma toplam iki aşamadan oluşmaktadır; bu ikinci aşamasıdır. 
+            
+            Çalışmanın veri toplama süreci tamamlandığında, her iki anketi de tamamlayan katılımcılar arasından rastgele seçilecek 4 kişiye 250 TL'lik Amazon hediye çeki verilecektir.</p>
         
         <div class="info-box">
-            <p><strong>📋 Anket Süresi:</strong> Yaklaşık 5-10 dakika</p>
-            <p><strong>🔒 Gizlilik:</strong> Verileriniz anonim ve gizli tutulacaktır</p>
-            <p><strong>✅ Katılım:</strong> Güönüllülük esaslıdır</p>
+            <p><span class="emoji-inline">📋</span><strong>Anket Süresi:</strong> Yaklaşık 5 dakika sürecektir.</p>
+            <p><span class="emoji-inline">🔒</span><strong>Gizlilik:</strong> Verileriniz anonim ve gizli tutulacaktır.</p>
+            <p><span class="emoji-inline">✅</span><strong>Katılım:</strong> Gönüllülük esaslıdır.</p>
         </div>
         
         <button class="start-button" onclick="assignGroup()">
@@ -133,7 +365,7 @@
         
         <div class="loading" id="loading">
             <div class="spinner"></div>
-            <p style="margin-top: 10px; color: #666;">Yönlendiriliyorsunuz...</p>
+            <p>Yönlendiriliyorsunuz...</p>
         </div>
     </div>
 
